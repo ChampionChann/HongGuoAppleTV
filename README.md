@@ -47,13 +47,13 @@
 ```
 GitHub Actions（每 6 小时 / 手动触发）
   → 检查 ILikeVideo/HongGuoTV 最新 release
-  → 更新 release.json、按需从 Tizen .wgt 重新提取签名库与播放算法
+  → 更新 release.json、从 release APK 提取当前播放算法、按需从 Tizen .wgt 重新提取签名库
   → build 号 +1、重新生成 pbxproj、commit + tag v1.0.N
   → macOS runner 编译出未签名 tvOS IPA 并发布到本仓库 Releases
   → ATVLoadly 追 Releases 自动安装 + 自动续签
 ```
 
-- `scripts/sync_upstream.py`：读取上游最新 release，下载 `release.json` → `Resources/upstream.json`；若 Tizen web 包变化，调用 `scripts/extract_upstream_assets.py` 重新提取 `sign-lib.js` / `algorithm-worker.js` / `algorithm.json`；只更新 `.sync-state.json` 里的 build 号。
+- `scripts/sync_upstream.py`：读取上游最新 release，下载 `release.json` → `Resources/upstream.json`；**若 Android TV APK 变化，从 `assets/algorithms/builtin.json` 提取当前播放算法 → `Resources/algorithm.json`**（这是上游最频繁更新的部分；算法过时会被官方接口以「HTTP 200 + 空响应体」拒绝）；若 Tizen web 包变化（新稳定版已不带 WGT，会回扫最近含 WGT 的 release），调用 `scripts/extract_upstream_assets.py` 重新提取 `sign-lib.js` / `algorithm-worker.js`；更新 `.sync-state.json` 的 build 号与算法版本。
 - `tools/gen_xcodeproj.py`：按目录内容确定性生成 `project.pbxproj`，版本号从 `.sync-state.json` 读取。
 - `sync-upstream.yml`：只在**上游确有变化**时才 commit / 发版；`build-ipa.yml`：代码变动时编译校验并上传 artifact。
 - 若以后有了付费开发者账号，可在 `build-ipa.yml` 里加一个可选的 TestFlight 上传 job（当前默认不包含）。

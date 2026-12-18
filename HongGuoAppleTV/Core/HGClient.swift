@@ -60,6 +60,10 @@ final class HGClient {
         let body: String
     }
 
+    /// `body` must already be the wire-format base64 string expected by the
+    /// backend transport proxy: upstream `transport()` sends `btoa(bytes)`,
+    /// i.e. a base64 string of the raw request bytes. Algorithm-generated
+    /// request specs already carry that form; plain JSON bodies are encoded here.
     func transport(url: String, method: String, headers: [String: String], body: String? = nil) async throws -> TransportResponse {
         let payload: [String: Any] = ["url": url, "method": method, "headers": headers, "body": body ?? ""]
         let result = try await clientAPI("/api/client/v1/transport", method: "POST", payload: payload)
@@ -78,7 +82,8 @@ final class HGClient {
         let signed = try bridge.sign(url: origin + path, params: merged, body: bodyString)
         var headers = signed.headers
         headers["User-Agent"] = bridge.appUA
-        let res = try await transport(url: signed.url, method: bodyString == nil ? "GET" : "POST", headers: headers, body: bodyString)
+        let wireBody = bodyString.map { Data($0.utf8).base64EncodedString() }
+        let res = try await transport(url: signed.url, method: wireBody == nil ? "GET" : "POST", headers: headers, body: wireBody)
         guard (200..<300).contains(res.status), !res.body.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
             throw HGError.network("内容请求失败（HTTP \(res.status)）")
         }

@@ -152,7 +152,9 @@ def main() -> int:
         RES.mkdir(parents=True, exist_ok=True)
         (RES / "sign-lib.js").write_text(sign_lib, encoding="utf-8")
         (RES / "algorithm-worker.js").write_text(algo_worker, encoding="utf-8")
-        (RES / "algorithm.json").write_text(algo_text, encoding="utf-8")
+        # NOTE: do NOT overwrite Resources/algorithm.json here. The WGT carries
+        # an older built-in algorithm; the current one ships in the release APK
+        # and is maintained by scripts/sync_upstream.py.
 
         meta = {
             "signLibBytes": len(sign_lib.encode()),

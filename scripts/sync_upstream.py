@@ -4,9 +4,12 @@
 Runs in GitHub Actions (and locally). It:
   1. reads the latest upstream release (tag + assets),
   2. downloads release.json -> Resources/upstream.json,
-  3. if a Tizen .wgt web package changed, re-extracts the pure-computation
-     signing library / playback algorithm via extract_upstream_assets.py,
-  4. bumps the build number in .sync-state.json (gen_xcodeproj.py reads it).
+  3. if the Android TV APK changed, extracts assets/algorithms/builtin.json
+     -> Resources/algorithm.json (the playback algorithm, most frequently
+     updated by upstream; a stale one yields HTTP 200 with an empty body),
+  4. if a Tizen .wgt web package changed, re-extracts the pure-computation
+     signing library / algorithm worker via extract_upstream_assets.py,
+  5. bumps the build number in .sync-state.json (gen_xcodeproj.py reads it).
 
 It prints a JSON summary and appends key=value lines to $GITHUB_OUTPUT.
 """
@@ -19,6 +22,7 @@ import subprocess
 import sys
 import tempfile
 import urllib.request
+import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -26,6 +30,8 @@ RES = ROOT / "HongGuoAppleTV" / "Resources"
 STATE = ROOT / ".sync-state.json"
 EXTRACT = ROOT / "scripts" / "extract_upstream_assets.py"
 API = "https://api.github.com/repos/ILikeVideo/HongGuoTV/releases/latest"
+RELEASES = "https://api.github.com/repos/ILikeVideo/HongGuoTV/releases?per_page=30"
+ALGO_ENTRY = "assets/algorithms/builtin.json"
 HEADERS = {"User-Agent": "HongGuoAppleTV-sync/1.0", "Accept": "application/vnd.github+json"}
 
 
@@ -63,7 +69,31 @@ def main() -> int:
             target.write_text(text, encoding="utf-8")
             reasons.append("release.json")
 
+    # The playback algorithm ships inside the Android TV APK, not the WGT.
+    apk = next((a for a in assets if a["name"].endswith(".apk")), None)
+    apk_sha = state.get("apkSha256", "")
+    if apk:
+        with tempfile.TemporaryDirectory(prefix="hg-sync-") as td:
+            pkg = Path(td) / apk["name"]
+            pkg.write_bytes(fetch(apk["browser_download_url"]))
+            digest = sha256(pkg)
+            if digest != apk_sha:
+                with zipfile.ZipFile(pkg) as z:
+                    parsed = json.loads(z.read(ALGO_ENTRY))
+                target = RES / "algorithm.json"
+                target.write_text(json.dumps(parsed, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+                apk_sha = digest
+                reasons.append("algorithm(" + parsed.get("version", "?") + ")")
+
+    # Newer stable releases stop shipping the Tizen WGT; fall back to scanning
+    # recent releases (including betas) for the newest web package.
     wgt = next((a for a in assets if a["name"].endswith(".wgt")), None)
+    if not wgt:
+        for old in get_json(RELEASES):
+            cand = next((a for a in old.get("assets", []) if a["name"].endswith(".wgt")), None)
+            if cand:
+                wgt = cand
+                break
     wgt_sha = state.get("wgtSha256", "")
     if wgt:
         with tempfile.TemporaryDirectory(prefix="hg-sync-") as td:
@@ -83,12 +113,13 @@ def main() -> int:
     if changed:
         build += 1
         algo_version = ""
-        ap = RES / "assets.json"
-        if ap.exists():
-            algo_version = json.loads(ap.read_text(encoding="utf-8")).get("algorithmVersion", "")
+        algo_file = RES / "algorithm.json"
+        if algo_file.exists():
+            algo_version = json.loads(algo_file.read_text(encoding="utf-8")).get("version", "")
         state = {
             "tag": tag,
             "wgtSha256": wgt_sha,
+            "apkSha256": apk_sha,
             "algorithmVersion": algo_version or state.get("algorithmVersion", ""),
             "build": build,
         }
