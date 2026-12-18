@@ -1,0 +1,10 @@
+.DS_Store
+/build/
+/ipa/
+/dist/
+*.xcuserstate
+*.xcuserdata/
+DerivedData/
+__pycache__/
+*.pyc
+.sync-cache/

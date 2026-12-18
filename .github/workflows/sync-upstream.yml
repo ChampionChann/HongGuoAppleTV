@@ -1,0 +1,81 @@
+name: Sync upstream & release
+
+on:
+  schedule:
+    - cron: "23 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: upstream-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.check.outputs.changed }}
+      tag: ${{ steps.check.outputs.tag }}
+      build: ${{ steps.check.outputs.build }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check upstream release
+        id: check
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/sync_upstream.py
+      - name: Regenerate Xcode project (bumped version)
+        if: steps.check.outputs.changed == 'true'
+        run: python3 tools/gen_xcodeproj.py
+      - name: Commit and tag
+        if: steps.check.outputs.changed == 'true'
+        env:
+          TAG: ${{ steps.check.outputs.tag }}
+          BUILD: ${{ steps.check.outputs.build }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "sync: upstream $TAG (build $BUILD)"
+          git tag "v1.0.$BUILD"
+          git push origin HEAD --tags
+
+  build:
+    needs: sync
+    if: needs.sync.outputs.changed == 'true'
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Environment
+        run: |
+          xcodebuild -version
+          xcrun --sdk appletvos --show-sdk-version
+      - name: Generate Xcode project
+        run: python3 tools/gen_xcodeproj.py
+      - name: Build unsigned tvOS app
+        run: |
+          xcodebuild -project HongGuoAppleTV.xcodeproj \
+            -target HongGuoAppleTV -configuration Release -sdk appletvos \
+            SYMROOT="$PWD/build" CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build
+      - name: Package unsigned IPA
+        run: |
+          mkdir -p ipa/Payload
+          cp -R build/Release-appletvos/HongGuoAppleTV.app ipa/Payload/
+          (cd ipa && zip -qr HongGuoAppleTV-unsigned.ipa Payload)
+      - name: Publish release for ATVLoadly
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ needs.sync.outputs.tag }}
+          BUILD: ${{ needs.sync.outputs.build }}
+        run: |
+          gh release create "v1.0.$BUILD" ipa/HongGuoAppleTV-unsigned.ipa \
+            --title "HongGuoAppleTV v1.0.$BUILD (upstream $TAG)" \
+            --notes "自动同步上游 $TAG。未签名 tvOS IPA，请用 Xcode 免费签名直装，或交给 ATVLoadly 自动续签。" \
+            --latest

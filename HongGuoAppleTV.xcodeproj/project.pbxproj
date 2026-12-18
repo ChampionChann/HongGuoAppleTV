@@ -1,0 +1,325 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 60;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		536295F49A846AB8FEFF947A /* HGApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A4B95E757DE705C6174A62B4 /* HGApp.swift */; };
+		32106C0E97FBF427D0B04733 /* HGPlayerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B751252C3D9D136B08535DDD /* HGPlayerView.swift */; };
+		EB150692B5E74887C7C6B302 /* HGStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 79EFA1769F0B15639B20F696 /* HGStore.swift */; };
+		1DBC71241AA92C58A0473CBB /* HGViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5AD7CFDAE1E810B9A0D632C /* HGViews.swift */; };
+		046131D3049BEA53A0CC2B12 /* HGBridges.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9DCF349FFEDC5AC4AE2E4674 /* HGBridges.swift */; };
+		2FE098D8796E31305C3E3554 /* HGClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = D41B278688AD71B0984C34E9 /* HGClient.swift */; };
+		F23A3D35FB4F5DB39CBB3629 /* HGConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EBD7DC840585EF824E6CB76 /* HGConfig.swift */; };
+		14B08F2993D950F41AD02C13 /* HGModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 563E85112AEAC1E68F5C6F55 /* HGModels.swift */; };
+		90DCDBDFC9197663CFA03409 /* HGPlayback.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD4BD3ED5AD14AA5EAA1AAC8 /* HGPlayback.swift */; };
+		0F9450814E3AC509426CD307 /* algorithm-worker.js in Resources */ = {isa = PBXBuildFile; fileRef = B100F06272EEF18E19EB83C9 /* algorithm-worker.js */; };
+		C11DD261D826370737DD1AAD /* algorithm.json in Resources */ = {isa = PBXBuildFile; fileRef = 762D6F9898C4543113CD4358 /* algorithm.json */; };
+		1A7DFEB3DA3CFDBBF60B099C /* assets.json in Resources */ = {isa = PBXBuildFile; fileRef = 8E8BDB04948CF2395E6C5E9B /* assets.json */; };
+		5ACD06E09D3198103B94C5A8 /* jsc-shims.js in Resources */ = {isa = PBXBuildFile; fileRef = 581F82109DF79B0D78B64AEF /* jsc-shims.js */; };
+		DA1558062473D12B28A9683A /* sign-lib.js in Resources */ = {isa = PBXBuildFile; fileRef = A13F00E8B325D48918B18890 /* sign-lib.js */; };
+		D1D8DD2A2F99B5420A350811 /* upstream.json in Resources */ = {isa = PBXBuildFile; fileRef = 36F4561779B652612F4A4825 /* upstream.json */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		A4B95E757DE705C6174A62B4 /* HGApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HGApp.swift; sourceTree = "<group>"; };
+		B751252C3D9D136B08535DDD /* HGPlayerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HGPlayerView.swift; sourceTree = "<group>"; };
+		79EFA1769F0B15639B20F696 /* HGStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HGStore.swift; sourceTree = "<group>"; };
+		C5AD7CFDAE1E810B9A0D632C /* HGViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HGViews.swift; sourceTree = "<group>"; };
+		9DCF349FFEDC5AC4AE2E4674 /* HGBridges.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HGBridges.swift; sourceTree = "<group>"; };
+		D41B278688AD71B0984C34E9 /* HGClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HGClient.swift; sourceTree = "<group>"; };
+		3EBD7DC840585EF824E6CB76 /* HGConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HGConfig.swift; sourceTree = "<group>"; };
+		563E85112AEAC1E68F5C6F55 /* HGModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HGModels.swift; sourceTree = "<group>"; };
+		AD4BD3ED5AD14AA5EAA1AAC8 /* HGPlayback.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HGPlayback.swift; sourceTree = "<group>"; };
+		B100F06272EEF18E19EB83C9 /* algorithm-worker.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = algorithm-worker.js; sourceTree = "<group>"; };
+		762D6F9898C4543113CD4358 /* algorithm.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = algorithm.json; sourceTree = "<group>"; };
+		8E8BDB04948CF2395E6C5E9B /* assets.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = assets.json; sourceTree = "<group>"; };
+		581F82109DF79B0D78B64AEF /* jsc-shims.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = jsc-shims.js; sourceTree = "<group>"; };
+		A13F00E8B325D48918B18890 /* sign-lib.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = sign-lib.js; sourceTree = "<group>"; };
+		36F4561779B652612F4A4825 /* upstream.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = upstream.json; sourceTree = "<group>"; };
+		CA8905F60B3DC8DBFEBA104A /* HongGuoAppleTV.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = HongGuoAppleTV.app; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		14C08A4D615B2E7CAD702908 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		C3A9E5FA056D3BFA7DD5BBAC = {
+			isa = PBXGroup;
+			children = (
+				4623F79F693DACF0C0DB766C /* HongGuoAppleTV */,
+				98BD6ED948303A5DB6C8C391 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		98BD6ED948303A5DB6C8C391 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				CA8905F60B3DC8DBFEBA104A /* HongGuoAppleTV.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		CE10CF3A97343BF2AD8B7B4A /* App */ = {
+			isa = PBXGroup;
+			children = (
+				A4B95E757DE705C6174A62B4 /* HGApp.swift */,
+				B751252C3D9D136B08535DDD /* HGPlayerView.swift */,
+				79EFA1769F0B15639B20F696 /* HGStore.swift */,
+				C5AD7CFDAE1E810B9A0D632C /* HGViews.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		C772BB2A4BEB6925C8639330 /* Core */ = {
+			isa = PBXGroup;
+			children = (
+				9DCF349FFEDC5AC4AE2E4674 /* HGBridges.swift */,
+				D41B278688AD71B0984C34E9 /* HGClient.swift */,
+				3EBD7DC840585EF824E6CB76 /* HGConfig.swift */,
+				563E85112AEAC1E68F5C6F55 /* HGModels.swift */,
+				AD4BD3ED5AD14AA5EAA1AAC8 /* HGPlayback.swift */,
+			);
+			path = Core;
+			sourceTree = "<group>";
+		};
+		0AED9AA08EB35E7D8E798006 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				B100F06272EEF18E19EB83C9 /* algorithm-worker.js */,
+				762D6F9898C4543113CD4358 /* algorithm.json */,
+				8E8BDB04948CF2395E6C5E9B /* assets.json */,
+				581F82109DF79B0D78B64AEF /* jsc-shims.js */,
+				A13F00E8B325D48918B18890 /* sign-lib.js */,
+				36F4561779B652612F4A4825 /* upstream.json */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		4623F79F693DACF0C0DB766C /* HongGuoAppleTV */ = {
+			isa = PBXGroup;
+			children = (
+				CE10CF3A97343BF2AD8B7B4A /* App */,
+				C772BB2A4BEB6925C8639330 /* Core */,
+				0AED9AA08EB35E7D8E798006 /* Resources */,
+			);
+			path = HongGuoAppleTV;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		A64376189C32CB398D57EF3A /* HongGuoAppleTV */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 054D802A6B4C83F1F2B6D07D /* Build configuration list for PBXNativeTarget "HongGuoAppleTV" */;
+			buildPhases = (
+				9051F60B703BFDEDA7EC9F32 /* Sources */,
+				14C08A4D615B2E7CAD702908 /* Frameworks */,
+				248366D632E2099CBC1A1593 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = HongGuoAppleTV;
+			productName = HongGuoAppleTV;
+			productReference = CA8905F60B3DC8DBFEBA104A /* HongGuoAppleTV.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		378CD205960265B9C8B292CA /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2700;
+				LastUpgradeCheck = 2700;
+				TargetAttributes = {
+					A64376189C32CB398D57EF3A = {
+						CreatedOnToolsVersion = 27.0;
+					};
+				};
+			};
+			buildConfigurationList = 918DBEB76311042CD6DA2009 /* Build configuration list for PBXProject "HongGuoAppleTV" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+				"zh-Hans",
+			);
+			mainGroup = C3A9E5FA056D3BFA7DD5BBAC;
+			productRefGroup = 98BD6ED948303A5DB6C8C391 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				A64376189C32CB398D57EF3A /* HongGuoAppleTV */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		248366D632E2099CBC1A1593 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0F9450814E3AC509426CD307 /* algorithm-worker.js in Resources */,
+				C11DD261D826370737DD1AAD /* algorithm.json in Resources */,
+				1A7DFEB3DA3CFDBBF60B099C /* assets.json in Resources */,
+				5ACD06E09D3198103B94C5A8 /* jsc-shims.js in Resources */,
+				DA1558062473D12B28A9683A /* sign-lib.js in Resources */,
+				D1D8DD2A2F99B5420A350811 /* upstream.json in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		9051F60B703BFDEDA7EC9F32 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				536295F49A846AB8FEFF947A /* HGApp.swift in Sources */,
+				32106C0E97FBF427D0B04733 /* HGPlayerView.swift in Sources */,
+				EB150692B5E74887C7C6B302 /* HGStore.swift in Sources */,
+				1DBC71241AA92C58A0473CBB /* HGViews.swift in Sources */,
+				046131D3049BEA53A0CC2B12 /* HGBridges.swift in Sources */,
+				2FE098D8796E31305C3E3554 /* HGClient.swift in Sources */,
+				F23A3D35FB4F5DB39CBB3629 /* HGConfig.swift in Sources */,
+				14B08F2993D950F41AD02C13 /* HGModels.swift in Sources */,
+				90DCDBDFC9197663CFA03409 /* HGPlayback.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		AEBC1A18D6511B8DCD43F660 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CODE_SIGNING_ALLOWED = NO;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = appletvos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				TVOS_DEPLOYMENT_TARGET = 17.0;
+			};
+			name = Debug;
+		};
+		1BBC82FA8E82FC58C05F5DB6 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CODE_SIGNING_ALLOWED = NO;
+				COPY_PHASE_STRIP = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				SDKROOT = appletvos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				TVOS_DEPLOYMENT_TARGET = 17.0;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		9D6231BB3B06C02D701B665D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "";
+				CODE_SIGNING_ALLOWED = NO;
+				CODE_SIGNING_REQUIRED = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = HongGuoAppleTV/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.championchann.HongGuoAppleTV;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "appletvos appletvsimulator";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 3;
+				TVOS_DEPLOYMENT_TARGET = 17.0;
+			};
+			name = Debug;
+		};
+		6C646355D347A5B24755F3D4 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "";
+				CODE_SIGNING_ALLOWED = NO;
+				CODE_SIGNING_REQUIRED = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = HongGuoAppleTV/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.championchann.HongGuoAppleTV;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "appletvos appletvsimulator";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 3;
+				TVOS_DEPLOYMENT_TARGET = 17.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		918DBEB76311042CD6DA2009 /* Build configuration list for PBXProject "HongGuoAppleTV" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AEBC1A18D6511B8DCD43F660 /* Debug */,
+				1BBC82FA8E82FC58C05F5DB6 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		054D802A6B4C83F1F2B6D07D /* Build configuration list for PBXNativeTarget "HongGuoAppleTV" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				9D6231BB3B06C02D701B665D /* Debug */,
+				6C646355D347A5B24755F3D4 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 378CD205960265B9C8B292CA /* Project object */;
+}

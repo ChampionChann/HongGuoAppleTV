@@ -1,0 +1,39 @@
+name: Build tvOS IPA
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "HongGuoAppleTV/**"
+      - "tools/**"
+      - ".github/workflows/build-ipa.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Environment
+        run: |
+          xcodebuild -version
+          xcrun --sdk appletvos --show-sdk-version
+      - name: Generate Xcode project
+        run: python3 tools/gen_xcodeproj.py
+      - name: Build unsigned tvOS app
+        run: |
+          xcodebuild -project HongGuoAppleTV.xcodeproj \
+            -target HongGuoAppleTV -configuration Release -sdk appletvos \
+            SYMROOT="$PWD/build" CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build
+      - name: Package unsigned IPA
+        run: |
+          mkdir -p ipa/Payload
+          cp -R build/Release-appletvos/HongGuoAppleTV.app ipa/Payload/
+          (cd ipa && zip -qr HongGuoAppleTV-unsigned.ipa Payload)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: HongGuoAppleTV-unsigned-ipa
+          path: ipa/HongGuoAppleTV-unsigned.ipa

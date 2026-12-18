@@ -1,0 +1,17 @@
+{
+  "schema": 2,
+  "packageName": "com.hongguo.tv",
+  "versionCode": 410,
+  "versionName": "2.0.66",
+  "minSdk": 26,
+  "signerSha256": "ec06e0a3b354c0316f0e8d526619565f56d7a31109e6bfc4317b89b584041c81",
+  "notes": "优化播放取源与自动恢复\n修复部分片源被画质偏好误拦截的问题\n优化网络解析及连续播放稳定性",
+  "adCapabilities": [],
+  "channel": "stable",
+  "apk": {
+    "name": "hongguotv-2.0.66-release.apk",
+    "size": 27713610,
+    "sha256": "c5f3f4f765a8af5fb46741a27f8dfeec204aa0b21bedbe33d0fd2d0df2f2e2dc",
+    "url": "https://tv-admin.curatedlifefinds.com/downloads/2.0.66/hongguotv-2.0.66-release.apk"
+  }
+}
