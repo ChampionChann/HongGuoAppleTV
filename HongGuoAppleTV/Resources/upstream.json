@@ -1,19 +1,17 @@
 {
   "schema": 2,
   "packageName": "com.hongguo.tv",
-  "versionCode": 436,
-  "versionName": "2.0.92",
+  "versionCode": 444,
+  "versionName": "2.0.100",
   "minSdk": 26,
   "signerSha256": "ec06e0a3b354c0316f0e8d526619565f56d7a31109e6bfc4317b89b584041c81",
-  "notes": "修复用户反馈的问题",
-  "adCapabilities": [
-    "self"
-  ],
+  "notes": "修复已知问题",
+  "adCapabilities": [],
   "channel": "stable",
   "apk": {
-    "name": "hongguotv-2.0.92-release.apk",
-    "size": 27748266,
-    "sha256": "331c5a664a4d2b8e01da3b620fb6318a560b3b9926ac21f5fb9b7bdebad4f72f",
-    "url": "https://tv-admin.curatedlifefinds.com/downloads/2.0.92/hongguotv-2.0.92-release.apk"
+    "name": "hongguotv-2.0.100-release.apk",
+    "size": 27729262,
+    "sha256": "5c83b41c779e1ba53a3e1df326d3f32d672ff68981c619079cbfb69daa8691ed",
+    "url": "https://tv-admin.curatedlifefinds.com/downloads/2.0.100/hongguotv-2.0.100-release.apk"
   }
 }
