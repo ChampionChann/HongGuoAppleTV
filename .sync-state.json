@@ -1,7 +1,7 @@
 {
-  "tag": "v2.0.100",
+  "tag": "v2.0.110",
   "wgtSha256": "29c3c89e20aafc0dd82408426304706da40ee9798019275efedc84670b911795",
-  "apkSha256": "5c83b41c779e1ba53a3e1df326d3f32d672ff68981c619079cbfb69daa8691ed",
+  "apkSha256": "61761f1498e6e8adc728cce573189e89d0a8def85f8a6ef630f839ff46908ce4",
   "algorithmVersion": "playback-20261216.1",
-  "build": 4
+  "build": 5
 }
