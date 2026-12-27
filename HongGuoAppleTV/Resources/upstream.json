@@ -1,17 +1,17 @@
 {
   "schema": 2,
   "packageName": "com.hongguo.tv",
-  "versionCode": 454,
-  "versionName": "2.0.110",
+  "versionCode": 462,
+  "versionName": "2.0.118",
   "minSdk": 26,
   "signerSha256": "ec06e0a3b354c0316f0e8d526619565f56d7a31109e6bfc4317b89b584041c81",
-  "notes": "1.修复用户反馈的各种问题\n2.解决部分设备播放异常、黑屏花边问题\n3.优化操作体验",
+  "notes": "优化用户操作体验",
   "adCapabilities": [],
   "channel": "stable",
   "apk": {
-    "name": "hongguotv-2.0.110-release.apk",
-    "size": 27746482,
-    "sha256": "61761f1498e6e8adc728cce573189e89d0a8def85f8a6ef630f839ff46908ce4",
-    "url": "https://tv-admin.curatedlifefinds.com/downloads/2.0.110/hongguotv-2.0.110-release.apk"
+    "name": "hongguotv-2.0.118-release.apk",
+    "size": 27763994,
+    "sha256": "16c12be7f28f5db3e84d7c49fa36afe5c53857d52efbf43e254811aa14b492d2",
+    "url": "https://tv-admin.curatedlifefinds.com/downloads/2.0.118/hongguotv-2.0.118-release.apk"
   }
 }
